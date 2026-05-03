@@ -62,7 +62,8 @@ data/
 artifacts/
 *.h5
 *.hdf5
-docs/perf_history.png
+# Generated perf charts are committed (the README links to them).
+# Do not ignore docs/perf_*.png.
 
 # Benchmark output (current run); keep the committed baseline
 benchmarks/current.json

@@ -7,6 +7,45 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-05-04
+
+### Added
+- **Performance regression tracking** — the headline engineering feature.
+  - `src/deconv_pipe/regression.py`: testable core. `load_results()`,
+    `compare()`, `format_report()` plus a `CompareReport` dataclass.
+    Default threshold is `+20%` on mean wall time
+    (`DEFAULT_REGRESSION_THRESHOLD = 0.20`); kept in code (not a CLI flag)
+    so it shows up in code review.
+  - `benchmarks/test_deconvolve_bench.py`: real benchmarks for
+    Richardson-Lucy at three image sizes (128×128, 512×512, 1024×1024),
+    20 iterations each. JIT compile and first run are warmed up outside the
+    timed region; `block_until_ready()` ensures we measure the actual
+    JAX computation. JAX is pinned to CPU in `benchmarks/conftest.py` for
+    stable numbers.
+  - `benchmarks/baseline.json`: committed pytest-benchmark JSON for the
+    main branch (M2 Pro, CPU): 11.79 ms / 207.55 ms / 620.59 ms for
+    128 / 512 / 1024.
+  - `scripts/plot_benchmarks.py`: bar chart for one results file
+    (`docs/perf_baseline.png`) or a runtime-over-runs line chart for many.
+  - `docs/perf_baseline.png`: current baseline chart, embedded in the
+    README.
+  - `tests/test_regression.py` (9 tests): no-regression / regression /
+    speedup / new benchmark / empty baseline / custom threshold /
+    formatter output.
+- `matplotlib>=3.8` dev dependency for the plot script.
+
+### Changed
+- `scripts/compare_baseline.py` is now a thin CLI wrapper that calls into
+  `deconv_pipe.regression`. Same exit codes, same threshold.
+- `benchmarks/conftest.py` now pins JAX to CPU at session start.
+- README rewritten:
+  - Embeds `docs/perf_baseline.png` near the top.
+  - New "Performance regression workflow" section explains how the gate
+    works end-to-end (suite → baseline → CI → plot).
+
+### Removed
+- `benchmarks/test_placeholder.py` — replaced by the real RL benchmarks.
+
 ## [0.2.0] - 2026-05-04
 
 ### Added
@@ -94,7 +133,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - This changelog.
 - MIT license.
 
-[Unreleased]: https://github.com/alireza/deconv-pipe/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/alireza/deconv-pipe/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/alireza/deconv-pipe/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/alireza/deconv-pipe/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/alireza/deconv-pipe/compare/v0.0.1...v0.1.0
 [0.0.1]: https://github.com/alireza/deconv-pipe/releases/tag/v0.0.1

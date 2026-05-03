@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "deconv-pipe"
-version = "0.2.0"
+version = "0.3.0"
 description = "A small typed pipeline framework for image processing, with a microscopy deconvolution example."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -43,6 +43,7 @@ dev = [
     "pytest-benchmark>=4.0",
     "hypothesis>=6.100",
     "pre-commit>=3.7",
+    "matplotlib>=3.8",  # used by scripts/plot_benchmarks.py
     "types-PyYAML",
 ]
 
