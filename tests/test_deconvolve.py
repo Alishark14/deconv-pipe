@@ -21,13 +21,13 @@ from deconv_pipe.stages import (
 from deconv_pipe.stages.metrics import compute_metrics
 
 
-@pytest.fixture(scope="module")
-def jax_cpu() -> None:
+@pytest.fixture(scope="module", autouse=True)
+def _jax_cpu() -> None:
     """Force JAX onto CPU for deterministic test runs."""
     jax.config.update("jax_platform_name", "cpu")
 
 
-def test_richardson_lucy_returns_correct_shape_and_dtype(jax_cpu: None) -> None:
+def test_richardson_lucy_returns_correct_shape_and_dtype() -> None:
     observed = jnp.ones((32, 32), dtype=jnp.float32) * 0.5
     psf = jnp.asarray(gaussian_psf(sigma=1.0, size=7))
     out = richardson_lucy(observed, psf, iterations=5)
@@ -35,9 +35,7 @@ def test_richardson_lucy_returns_correct_shape_and_dtype(jax_cpu: None) -> None:
     assert out.dtype == jnp.float32
 
 
-def test_richardson_lucy_recovers_synthetic_image_above_psnr_threshold(
-    jax_cpu: None,
-) -> None:
+def test_richardson_lucy_recovers_synthetic_image_above_psnr_threshold() -> None:
     """End-to-end: clean -> degrade -> RL should beat the degraded image's PSNR."""
     cfg_load = SyntheticLoadConfig(size=128, n_blobs=15, blob_sigma=2.0, seed=0)
     cfg_psf = PSFConfig(sigma=1.5, size=11)
@@ -70,7 +68,7 @@ def test_richardson_lucy_recovers_synthetic_image_above_psnr_threshold(
     assert psnr_recon > 25.0
 
 
-def test_deconvolve_stage_passes_arrays_through(jax_cpu: None) -> None:
+def test_deconvolve_stage_passes_arrays_through() -> None:
     stage = RichardsonLucyStage(DeconvolveConfig(iterations=3))
     inputs = {
         "observed": np.ones((16, 16), dtype=np.float32) * 0.4,

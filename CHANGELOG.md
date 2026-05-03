@@ -7,6 +7,52 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-05-04
+
+First stable release. The project is feature-complete for its purpose
+(framework + deconvolution example + real-data path + CI perf gate) and
+the README reads cleanly cold.
+
+### Added
+- **Visual demos** in the README:
+  - `docs/demo_synthetic.png` — clean / observed / reconstructed (3-panel),
+    with PSNR labels (31.9 dB → 42.5 dB on the example seed).
+  - `docs/demo_cells3d.png` — observed / reconstructed (2-panel) on the real
+    `skimage.data.cells3d` slice.
+- `scripts/generate_demo_images.py` — refresh both PNGs from a single command.
+- **README "Design choices" section** — 10-row table of choice/why pairs.
+  This is the talkable interview crib sheet, surfaced where reviewers will
+  actually see it.
+- **README "Adding a new stage" section** — 12-line code snippet showing the
+  Stage Protocol shape, so the framework value is obvious without reading
+  the docs.
+- Static badges (Python version, mypy strict, ruff, MIT, version).
+- **CI pre-commit step** — `pre-commit run --all-files` runs on every PR,
+  catching the extra hooks (whitespace, EOF, YAML/TOML lint) that the
+  separate ruff/mypy steps would miss.
+
+### Changed
+- `.pre-commit-config.yaml`:
+  - Bumped ruff hook to `v0.15.0` to match the locally installed version
+    (older ruff caught different rules).
+  - Removed the `mypy` pre-commit hook. It needs the full project
+    environment (pydantic, jax, skimage, typer, ...) to type-check
+    correctly; CI runs mypy separately against the dev extras.
+  - `end-of-file-fixer` now skips `benchmarks/baseline.json`
+    (pytest-benchmark writes it without a trailing newline).
+- Test fixtures `jax_cpu` renamed to `_jax_cpu` and made `autouse=True`
+  in modules that use them, so they are not injected as parameters
+  (PT004/PT019).
+- README rewritten with a clearer top-down story: demo image → perf chart →
+  quick start → API at a glance → design choices → regression workflow →
+  layout → versioning.
+
+### Notes
+- 38 tests, all green (`pytest`).
+- mypy strict clean on 15 source files.
+- ruff and pre-commit hooks clean.
+- Baseline performance unchanged from v0.3.0.
+
 ## [0.3.0] - 2026-05-04
 
 ### Added
@@ -133,7 +179,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - This changelog.
 - MIT license.
 
-[Unreleased]: https://github.com/alireza/deconv-pipe/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/alireza/deconv-pipe/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/alireza/deconv-pipe/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/alireza/deconv-pipe/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/alireza/deconv-pipe/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/alireza/deconv-pipe/compare/v0.0.1...v0.1.0

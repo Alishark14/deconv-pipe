@@ -4,6 +4,7 @@ repos:
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
+        exclude: ^benchmarks/baseline\.json$
       - id: check-yaml
       - id: check-toml
       - id: check-added-large-files
@@ -12,17 +13,12 @@ repos:
       - id: debug-statements
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.5.0
+    rev: v0.15.0
     hooks:
       - id: ruff
         args: ["--fix"]
       - id: ruff-format
 
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.10.0
-    hooks:
-      - id: mypy
-        files: ^src/
-        additional_dependencies:
-          - pydantic>=2.7
-          - types-PyYAML
+# `mypy` is intentionally NOT a pre-commit hook: it needs the full project
+# environment (pydantic, jax, scikit-image, typer, ...) to type-check correctly.
+# We run it in CI as a separate step against the installed dev extras.
