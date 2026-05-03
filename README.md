@@ -4,11 +4,12 @@ A small, typed pipeline framework for image processing — with a real
 microscopy deconvolution example, a real public dataset, and a CI gate that
 fails on performance regressions.
 
+[![CI](https://github.com/Alishark14/deconv-pipe/actions/workflows/ci.yml/badge.svg)](https://github.com/Alishark14/deconv-pipe/actions/workflows/ci.yml)
+[![version](https://img.shields.io/github/v/tag/Alishark14/deconv-pipe?label=version&color=purple)](https://github.com/Alishark14/deconv-pipe/releases)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![type-checked: mypy strict](https://img.shields.io/badge/type--checked-mypy%20strict-1f5582)
 ![lint: ruff](https://img.shields.io/badge/lint-ruff-261230)
-![license: MIT](https://img.shields.io/badge/license-MIT-green)
-![version 1.0.0](https://img.shields.io/badge/version-1.0.0-purple)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 > See [docs/design.md](docs/design.md) for the full design and
 > [CHANGELOG.md](CHANGELOG.md) for the version history.

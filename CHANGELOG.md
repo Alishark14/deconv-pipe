@@ -10,6 +10,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Changed
 - Pointed all GitHub URLs (in `pyproject.toml` and the changelog compare links)
   at `Alishark14/deconv-pipe` ahead of the first push.
+- README badges: replaced the static `version 1.0.0` badge with a live CI
+  status badge and a dynamic version badge sourced from the latest git tag.
+  The license badge is now a clickable link to `LICENSE`.
 
 ## [1.0.0] - 2026-05-04
 
