@@ -51,9 +51,9 @@ dev = [
 deconv-pipe = "deconv_pipe.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/alireza/deconv-pipe"
-Documentation = "https://github.com/alireza/deconv-pipe/blob/main/docs/design.md"
-Changelog = "https://github.com/alireza/deconv-pipe/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Alishark14/deconv-pipe"
+Documentation = "https://github.com/Alishark14/deconv-pipe/blob/main/docs/design.md"
+Changelog = "https://github.com/Alishark14/deconv-pipe/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/deconv_pipe"]

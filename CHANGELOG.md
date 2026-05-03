@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+- Pointed all GitHub URLs (in `pyproject.toml` and the changelog compare links)
+  at `Alishark14/deconv-pipe` ahead of the first push.
+
 ## [1.0.0] - 2026-05-04
 
 First stable release. The project is feature-complete for its purpose
@@ -179,9 +183,9 @@ the README reads cleanly cold.
 - This changelog.
 - MIT license.
 
-[Unreleased]: https://github.com/alireza/deconv-pipe/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/alireza/deconv-pipe/compare/v0.3.0...v1.0.0
-[0.3.0]: https://github.com/alireza/deconv-pipe/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/alireza/deconv-pipe/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/alireza/deconv-pipe/compare/v0.0.1...v0.1.0
-[0.0.1]: https://github.com/alireza/deconv-pipe/releases/tag/v0.0.1
+[Unreleased]: https://github.com/Alishark14/deconv-pipe/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Alishark14/deconv-pipe/compare/v0.3.0...v1.0.0
+[0.3.0]: https://github.com/Alishark14/deconv-pipe/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/Alishark14/deconv-pipe/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/Alishark14/deconv-pipe/compare/v0.0.1...v0.1.0
+[0.0.1]: https://github.com/Alishark14/deconv-pipe/releases/tag/v0.0.1
