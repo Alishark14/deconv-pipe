@@ -10,10 +10,13 @@ from deconv_pipe import __version__
 from deconv_pipe.config import PipelineConfig, load_config
 from deconv_pipe.framework import Pipeline, Stage
 from deconv_pipe.stages import (
+    Cells3dLoadConfig,
+    Cells3dLoadStage,
     DegradeStage,
     MetricsStage,
     PSFStage,
     RichardsonLucyStage,
+    SyntheticLoadConfig,
     SyntheticLoadStage,
 )
 
@@ -24,14 +27,34 @@ app = typer.Typer(
 
 
 def build_stages(config: PipelineConfig) -> list[Stage]:
-    """Translate a PipelineConfig into the concrete list of stages to run."""
-    return [
-        SyntheticLoadStage(config.load),
-        PSFStage(config.psf),
-        DegradeStage(config.degrade),
-        RichardsonLucyStage(config.deconvolve),
-        MetricsStage(config.metrics),
-    ]
+    """Translate a PipelineConfig into the concrete list of stages to run.
+
+    The shape of the pipeline depends on the load source:
+
+    - synthetic: load -> psf -> degrade -> deconvolve -> metrics (5 stages)
+    - cells3d:   load -> psf -> deconvolve -> metrics             (4 stages)
+
+    Cells3d skips the degrade stage because the observed image comes directly
+    from the microscope (already blurred + noisy by the real PSF and detector).
+    """
+    stages: list[Stage] = []
+
+    match config.load:
+        case SyntheticLoadConfig():
+            stages.append(SyntheticLoadStage(config.load))
+        case Cells3dLoadConfig():
+            stages.append(Cells3dLoadStage(config.load))
+
+    stages.append(PSFStage(config.psf))
+
+    if isinstance(config.load, SyntheticLoadConfig):
+        # The model_validator on PipelineConfig guarantees `degrade` is set.
+        assert config.degrade is not None
+        stages.append(DegradeStage(config.degrade))
+
+    stages.append(RichardsonLucyStage(config.deconvolve))
+    stages.append(MetricsStage(config.metrics))
+    return stages
 
 
 @app.command()

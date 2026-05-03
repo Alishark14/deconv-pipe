@@ -1,20 +1,20 @@
-# Example pipeline config for the cells3d real-data path (lands in v0.2.0).
-# In v0.1.0 only synthetic is supported. Use configs/synthetic_small.yaml.
+# Real-data pipeline: deconvolve a slice of `skimage.data.cells3d`
+# (mouse cell fluorescence stack, ~9 MB; downloaded on first call).
+#
+# No `degrade` block: the observed image already came through the
+# microscope's real PSF and detector noise.
 
 seed: 42
 
 load:
-  kind: cells3d         # not supported in v0.1.0; see synthetic_small.yaml
-  slice_index: 30
+  kind: cells3d
+  z_slice: 30
+  channel: 1     # 0 = membrane, 1 = nuclei
 
 psf:
   kind: gaussian
   sigma: 2.0
   size: 31
-
-degrade:
-  poisson_scale: 100.0
-  seed: 42
 
 deconvolve:
   iterations: 30

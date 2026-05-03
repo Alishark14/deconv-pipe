@@ -7,6 +7,39 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-05-04
+
+### Added
+- **Real-data path** — `Cells3dLoadStage` reads one (z, channel) slice from
+  `skimage.data.cells3d` (mouse cell fluorescence stack, ~9 MB; downloaded
+  on first call via `pooch`). Output is the *observed* image directly
+  (no synthetic degradation): float32, normalised to [0, 1].
+- `Cells3dLoadConfig` (z_slice, channel) added to the discriminated load
+  union in `PipelineConfig`.
+- `pooch>=1.8` runtime dependency (required by `skimage.data` to fetch
+  sample data).
+- `tests/test_load_cells3d.py` (4 tests, marked `slow`): loader output
+  shape/dtype/range, validation of bad z/channel, stage smoke test.
+- `tests/test_pipeline.py`:
+  - `test_synthetic_config_requires_degrade` — pydantic validator rejects
+    a synthetic config without a degrade block.
+  - `test_cells3d_pipeline_skips_degrade_in_build_stages` — verifies the
+    cells3d branch builds 4 stages instead of 5.
+  - `test_cells3d_pipeline_end_to_end_writes_artifact` (slow) — full real-
+    data run; checks that `metrics` returns NaN when no ground truth.
+
+### Changed
+- `PipelineConfig.degrade` is now `DegradeConfig | None` (optional). A
+  pydantic `model_validator` enforces that synthetic load requires a
+  degrade block. Real-data sources skip the forward model.
+- `build_stages` in `cli.py` now dispatches on `load.kind` via a `match`
+  statement:
+  - synthetic → `load -> psf -> degrade -> deconvolve -> metrics` (5 stages)
+  - cells3d   → `load -> psf -> deconvolve -> metrics`             (4 stages)
+- `configs/cells3d_example.yaml` rewritten to the new shape (no degrade
+  block; new `z_slice` / `channel` fields).
+- README status block updated.
+
 ## [0.1.0] - 2026-05-04
 
 ### Added
@@ -61,6 +94,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - This changelog.
 - MIT license.
 
-[Unreleased]: https://github.com/alireza/deconv-pipe/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/alireza/deconv-pipe/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/alireza/deconv-pipe/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/alireza/deconv-pipe/compare/v0.0.1...v0.1.0
 [0.0.1]: https://github.com/alireza/deconv-pipe/releases/tag/v0.0.1

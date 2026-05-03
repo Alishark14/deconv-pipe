@@ -11,9 +11,10 @@ from pathlib import Path
 from typing import Annotated
 
 import yaml
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from deconv_pipe.stages import (
+    Cells3dLoadConfig,
     DeconvolveConfig,
     DegradeConfig,
     MetricsConfig,
@@ -21,9 +22,10 @@ from deconv_pipe.stages import (
     SyntheticLoadConfig,
 )
 
-# v0.1.0: only synthetic. v0.2.0 will add Cells3dLoadConfig as a discriminated
-# union member.
-LoadConfigUnion = Annotated[SyntheticLoadConfig, Field(discriminator="kind")]
+LoadConfigUnion = Annotated[
+    SyntheticLoadConfig | Cells3dLoadConfig,
+    Field(discriminator="kind"),
+]
 
 
 class PipelineConfig(BaseModel):
@@ -32,10 +34,22 @@ class PipelineConfig(BaseModel):
     seed: int = 42
     load: LoadConfigUnion
     psf: PSFConfig
-    degrade: DegradeConfig
+    # `degrade` is only used by the synthetic-load pipeline (forward model).
+    # For real-data sources (e.g. cells3d), the observed image comes straight
+    # from the file and no synthetic degradation is applied.
+    degrade: DegradeConfig | None = None
     deconvolve: DeconvolveConfig
     metrics: MetricsConfig = MetricsConfig()
     output: Path
+
+    @model_validator(mode="after")
+    def _check_synthetic_requires_degrade(self) -> PipelineConfig:
+        if isinstance(self.load, SyntheticLoadConfig) and self.degrade is None:
+            raise ValueError(
+                "`degrade` config is required when `load.kind == 'synthetic'` "
+                "(it provides the forward model used to evaluate the deconvolution)."
+            )
+        return self
 
 
 def load_config(path: Path) -> PipelineConfig:

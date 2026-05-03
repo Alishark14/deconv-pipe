@@ -3,10 +3,10 @@
 A small typed pipeline framework for image processing, with a microscopy
 deconvolution example built on top of it.
 
-> **Status:** v0.1.0 — first end-to-end pipeline runs on synthetic data.
-> Real-data (`cells3d`) lands in v0.2.0 and CI performance regression tracking
-> in v0.3.0. See [docs/design.md](docs/design.md) for the full design and
-> [CHANGELOG.md](CHANGELOG.md) for the version history.
+> **Status:** v0.2.0 — pipeline runs on both synthetic data and real
+> microscopy (`skimage.data.cells3d`). CI performance regression tracking
+> lands in v0.3.0. See [docs/design.md](docs/design.md) for the full design
+> and [CHANGELOG.md](CHANGELOG.md) for the version history.
 
 ## What it is
 
