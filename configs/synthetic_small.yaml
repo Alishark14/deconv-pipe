@@ -1,0 +1,26 @@
+# Tiny synthetic pipeline config used for smoke tests and quick demos.
+
+seed: 42
+
+load:
+  kind: synthetic
+  size: 128
+  n_blobs: 20
+  blob_sigma: 2.0
+  seed: 42
+
+psf:
+  kind: gaussian
+  sigma: 1.5
+  size: 15
+
+degrade:
+  poisson_scale: 200.0
+  seed: 42
+
+deconvolve:
+  iterations: 20
+
+metrics: {}
+
+output: ./artifacts/synthetic_small.h5

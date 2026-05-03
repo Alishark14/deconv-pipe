@@ -1,10 +1,10 @@
-# Example pipeline config — not yet wired in v0.0.1.
-# Will be parsed by the CLI in v0.1.0.
+# Example pipeline config for the cells3d real-data path (lands in v0.2.0).
+# In v0.1.0 only synthetic is supported. Use configs/synthetic_small.yaml.
 
 seed: 42
 
 load:
-  source: cells3d
+  kind: cells3d         # not supported in v0.1.0; see synthetic_small.yaml
   slice_index: 30
 
 psf:
@@ -12,7 +12,13 @@ psf:
   sigma: 2.0
   size: 31
 
+degrade:
+  poisson_scale: 100.0
+  seed: 42
+
 deconvolve:
   iterations: 30
+
+metrics: {}
 
 output: ./artifacts/cells3d_run.h5
