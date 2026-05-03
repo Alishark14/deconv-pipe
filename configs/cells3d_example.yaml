@@ -1,0 +1,18 @@
+# Example pipeline config — not yet wired in v0.0.1.
+# Will be parsed by the CLI in v0.1.0.
+
+seed: 42
+
+load:
+  source: cells3d
+  slice_index: 30
+
+psf:
+  kind: gaussian
+  sigma: 2.0
+  size: 31
+
+deconvolve:
+  iterations: 30
+
+output: ./artifacts/cells3d_run.h5
